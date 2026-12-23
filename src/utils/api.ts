@@ -6,7 +6,7 @@ import type {
 } from '../types/rawg'
 
 const API_URL = 'https://api.rawg.io/api'
-const MISSING_KEY_ERROR = 'Falta la variable VITE_RAWG_KEY en el archivo .env'
+const MISSING_KEY_ERROR = 'Falta la clave de RAWG (VITE_RAWG_KEY). Revisa el README para crear el archivo .env.'
 const NETWORK_ERROR = 'No se pudo conectar con RAWG. Revisa la conexión o la clave.'
 
 // Función privada: comprueba la clave, hace el fetch y unifica los errores
@@ -20,7 +20,7 @@ function request<T>(path: string, errorText: string): Promise<T> {
   return fetch(`${API_URL}${path}${separator}key=${key}`)
     .then((response) => {
       if (!response.ok) {
-        throw new Error(`Error ${response.status} ${errorText}`)
+        throw new Error(`Error ${response.status} ${errorText}. Revisa la clave de RAWG o inténtalo más tarde.`)
       }
       return response.json()
     })
