@@ -9,6 +9,7 @@
   --chip: #E8EAF4;
   --badge: #FDE68A;
   --badge-text: #3F2D00;
+  --error: #B42318;
 }
 
 :root[data-theme='dark'] {
@@ -22,6 +23,7 @@
   --chip: #2A3048;
   --badge: #FBBF24;
   --badge-text: #2B1D00;
+  --error: #FCA5A5;
 }
 
 * {
