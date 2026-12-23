@@ -20,7 +20,7 @@ function request<T>(path: string, errorText: string): Promise<T> {
   return fetch(`${API_URL}${path}${separator}key=${key}`)
     .then((response) => {
       if (!response.ok) {
-        throw new Error(`Error ${response.status} ${errorText}`)
+        throw new Error(`Error ${response.status} ${errorText}. Revisa la clave de RAWG o inténtalo más tarde.`)
       }
       return response.json()
     })
