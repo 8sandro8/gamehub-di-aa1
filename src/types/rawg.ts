@@ -30,11 +30,9 @@ export interface Developer {
 export interface Tag {
   id: number
   name: string
-  slug: string
 }
 
 export interface GameDetail extends Game {
-  description: string
   description_raw: string
   website: string | null
   developers: Developer[]
@@ -42,22 +40,13 @@ export interface GameDetail extends Game {
 }
 
 export interface GamesResponse {
-  count: number
-  next: string | null
-  previous: string | null
   results: Game[]
 }
 
 export interface GenresResponse {
-  count: number
-  next: string | null
-  previous: string | null
   results: Genre[]
 }
 
 export interface PlatformsResponse {
-  count: number
-  next: string | null
-  previous: string | null
   results: Platform[]
 }
