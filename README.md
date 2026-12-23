@@ -4,8 +4,8 @@ Catálogo web de videojuegos hecho con React, TypeScript y la API de RAWG. (en c
 
 ## Requisitos
 
-- Node.js 22.23.4
-- npm 10.9.9
+- Node.js 20.19.0 o superior (desarrollado con 22.23.4; Vite 8.4.5 pide `^20.19.0 || >=22.12.0` y react-router-dom 7.18.8 pide `>=20.0.0`)
+- npm 10.9.9 (el que trae Node.js 22.23.4)
 
 ## Instalación y configuración
 
@@ -15,13 +15,23 @@ Catálogo web de videojuegos hecho con React, TypeScript y la API de RAWG. (en c
    npm install
    ```
 
-2. Crea tu archivo `.env` a partir de `.env.example` y rellena la clave de RAWG:
+2. Crea tu archivo `.env` a partir de `.env.example`:
 
    ```bash
+   # Linux / macOS
    cp .env.example .env
+
+   # Windows (CMD)
+   copy .env.example .env
    ```
 
-   La variable `VITE_RAWG_KEY` se obtiene gratis en <https://rawg.io/apidocs>. El archivo `.env` no se sube al repositorio.
+3. Consigue la clave de RAWG (gratis) y pégala en `VITE_RAWG_KEY=` dentro de `.env`:
+
+   1. Entra en <https://rawg.io/apidocs> y pulsa **Get API Key**.
+   2. Rellena el formulario (registro o inicio de sesión) para obtenerla.
+   3. Copia la clave que aparece en pantalla y pégala en `VITE_RAWG_KEY=` dentro de `.env`.
+
+   El archivo `.env` no se sube al repositorio.
 
 ## Ejecución
 
