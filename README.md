@@ -67,6 +67,9 @@ console.log(await api.getGameDetail(games.results[0].id))
 Si falta `VITE_RAWG_KEY`, las funciones devuelven el error:
 `Falta la variable VITE_RAWG_KEY en el archivo .env`.
 
+Si la clave no es válida o falla la conexión, las funciones rechazan con:
+`No se pudo conectar con RAWG. Revisa la conexión o la clave.`.
+
 ## Atribución a RAWG
 
 Los datos y las imágenes de videojuegos pertenecen a RAWG (<https://rawg.io/>). La aplicación mostrará el enlace de atribución en el pie de página.
