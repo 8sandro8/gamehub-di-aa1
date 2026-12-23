@@ -202,14 +202,16 @@
 
 .select-filter {
   display: flex;
-  flex: 0 1 180px;
+  flex: 0 1 auto;
   flex-direction: column;
   gap: 6px;
   min-width: 0;
 }
 
 .select-filter select {
-  width: 100%;
+  width: auto;
+  min-width: 180px;
+  max-width: 100%;
   height: 44px;
   padding: 0 10px;
   font: inherit;
@@ -220,7 +222,7 @@
 }
 
 .filter-slot {
-  flex: 0 1 180px;
+  flex: 0 1 auto;
   min-width: 0;
 }
 
@@ -540,6 +542,10 @@ p.results-info {
   .filter-slot,
   .filters .btn-secondary {
     flex: 1 1 100%;
+  }
+
+  .select-filter select {
+    width: 100%;
   }
 }
 
