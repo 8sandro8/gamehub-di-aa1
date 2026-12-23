@@ -24,7 +24,7 @@ function ErrorMessage({ title, message }: ErrorMessageProps) {
         </svg>
         {title}
       </h2>
-      <p>{message} Comprueba tu conexión y recarga la página.</p>
+      <p>{message}</p>
     </div>
   )
 }
