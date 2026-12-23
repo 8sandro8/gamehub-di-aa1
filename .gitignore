@@ -1,0 +1,19 @@
+# Dependencias
+node_modules/
+
+# Build
+dist/
+
+# Secretos
+.env
+
+# Archivos de orquestación
+.clinerules
+AGENTS.md
+PRD.md
+SDD.md
+Preguntas.md
+.opencode/
+.claude-review/
+entrega/
+openspec/
