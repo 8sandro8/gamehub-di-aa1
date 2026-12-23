@@ -9,7 +9,7 @@ interface GameCardProps {
 
 function GameCard({ game }: GameCardProps) {
   const year = game.released ? game.released.slice(0, 4) : 'Sin fecha'
-  const firstGenre = game.genres[0]?.name
+  const firstGenre = game.genres.length > 0 ? game.genres[0].name : ''
 
   return (
     <article className="game-card">
