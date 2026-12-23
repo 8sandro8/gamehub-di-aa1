@@ -24,10 +24,6 @@ function GameDetailPage() {
       return
     }
 
-    // Al cambiar de id hay que volver a mostrar la carga y limpiar el error
-    // eslint-disable-next-line react/set-state-in-effect
-    setLoading(true)
-    setError(null)
     getGameDetail(numericId)
       .then((data) => {
         setGame(data)
