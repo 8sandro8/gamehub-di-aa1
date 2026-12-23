@@ -29,5 +29,10 @@ export function formatDate(date: string | null): string {
     return 'Sin fecha'
   }
 
-  return `${parts[2]} de ${month} de ${parts[0]}`
+  const day = Number(parts[2])
+  if (!day) {
+    return 'Sin fecha'
+  }
+
+  return `${day} de ${month} de ${parts[0]}`
 }
