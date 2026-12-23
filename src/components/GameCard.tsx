@@ -2,6 +2,7 @@ import { NavLink } from 'react-router-dom'
 import type { Game } from '../types/rawg'
 import { getCroppedImage } from '../utils/images'
 import Chip from './Chip'
+import RatingBadge from './RatingBadge'
 
 interface GameCardProps {
   game: Game
@@ -19,22 +20,7 @@ function GameCard({ game }: GameCardProps) {
         ) : (
           <div className="game-card-no-image">Sin imagen</div>
         )}
-        {game.rating > 0 ? (
-          <span className="game-card-rating">
-            <svg
-              width="13"
-              height="13"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" />
-            </svg>
-            {game.rating.toFixed(1)}
-          </span>
-        ) : (
-          <span className="game-card-rating">Sin valorar</span>
-        )}
+        <RatingBadge rating={game.rating} />
       </div>
 
       <div className="game-card-body">
