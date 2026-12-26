@@ -5,6 +5,7 @@ import ErrorMessage from '../components/ErrorMessage'
 import InfoBlock from '../components/InfoBlock'
 import Loading from '../components/Loading'
 import RatingBadge from '../components/RatingBadge'
+import ReviewSection from '../components/ReviewSection'
 import type { GameDetail } from '../types/rawg'
 import { getGameDetail } from '../utils/api'
 import { formatDate } from '../utils/formatDate'
@@ -154,6 +155,8 @@ function GameDetailPage() {
               <p className="detail-empty">Este juego no tiene descripción.</p>
             )}
           </section>
+
+          <ReviewSection key={game.id} gameId={game.id} />
         </>
       ) : null}
     </section>
