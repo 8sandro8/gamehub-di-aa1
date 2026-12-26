@@ -1,6 +1,13 @@
 import { NavLink } from 'react-router-dom'
+import ThemeToggle from './ThemeToggle'
+import type { Theme } from '../utils/theme'
 
-function Header() {
+interface HeaderProps {
+  theme: Theme
+  onToggleTheme: () => void
+}
+
+function Header({ theme, onToggleTheme }: HeaderProps) {
   return (
     <header className="header">
       <NavLink to="/" className="brand">
@@ -28,6 +35,8 @@ function Header() {
           Inicio
         </NavLink>
       </nav>
+
+      <ThemeToggle theme={theme} onToggle={onToggleTheme} />
     </header>
   )
 }

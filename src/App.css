@@ -133,6 +133,11 @@
     padding-left: 16px;
     padding-right: 16px;
   }
+
+  .header {
+    row-gap: 8px;
+    padding-bottom: 12px;
+  }
 }
 
 .chip {
@@ -245,6 +250,13 @@
   border: 2px solid var(--primary);
   border-radius: 10px;
   cursor: pointer;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
 }
 
 p.results-info {
