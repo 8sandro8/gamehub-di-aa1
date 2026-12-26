@@ -27,16 +27,10 @@ export interface Developer {
   name: string
 }
 
-export interface Tag {
-  id: number
-  name: string
-}
-
 export interface GameDetail extends Game {
   description_raw: string
   website: string | null
   developers: Developer[]
-  tags: Tag[]
 }
 
 export interface GamesResponse {
