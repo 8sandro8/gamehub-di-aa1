@@ -625,6 +625,9 @@ p.results-info {
 
 .review-submit {
   align-self: flex-start;
+  border: none;
+  font: inherit;
+  font-weight: 600;
   cursor: pointer;
 }
 
