@@ -20,6 +20,23 @@ function ReviewList({ reviews }: ReviewListProps) {
           </div>
           <p className="review-date">{review.date}</p>
           <p className="review-comment">{review.comment}</p>
+          {review.imageUrl ? (
+            <div className="review-image-block">
+              <img
+                className="review-image"
+                src={review.imageUrl}
+                alt={'Imagen de la reseña de ' + review.name}
+              />
+              <a
+                className="review-image-link"
+                href={review.imageUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {review.imageUrl}
+              </a>
+            </div>
+          ) : null}
         </article>
       ))}
     </div>

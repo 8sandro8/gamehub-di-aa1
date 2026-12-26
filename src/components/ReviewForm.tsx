@@ -1,14 +1,17 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
+import ImageUpload from './ImageUpload'
 import type { ReviewFormData } from '../types/review'
 
 interface ReviewFormProps {
-  onSave: (data: ReviewFormData) => boolean
+  onSave: (data: ReviewFormData, imageUrl: string) => boolean
 }
 
 function ReviewForm({ onSave }: ReviewFormProps) {
   const [message, setMessage] = useState('')
   const [isError, setIsError] = useState(false)
+  const [imageUrl, setImageUrl] = useState('')
+  const [uploadingImage, setUploadingImage] = useState(false)
 
   const {
     register,
@@ -35,11 +38,12 @@ function ReviewForm({ onSave }: ReviewFormProps) {
       accept: data.accept,
     }
 
-    const saved = onSave(cleanData)
+    const saved = onSave(cleanData, imageUrl)
     if (saved) {
       setMessage('Reseña guardada en este navegador.')
       setIsError(false)
       reset()
+      setImageUrl('')
     } else {
       setMessage('No se ha podido guardar la reseña.')
       setIsError(true)
@@ -163,6 +167,12 @@ function ReviewForm({ onSave }: ReviewFormProps) {
         ) : null}
       </div>
 
+      <ImageUpload
+        imageUrl={imageUrl}
+        onImageChange={setImageUrl}
+        onUploadingChange={setUploadingImage}
+      />
+
       <div className="review-field">
         <label className="review-checkbox" htmlFor="review-accept">
           <input
@@ -174,7 +184,10 @@ function ReviewForm({ onSave }: ReviewFormProps) {
               required: 'Tienes que marcar la casilla para publicar',
             })}
           />
-          <span>Acepto que mi reseña se guarde en este navegador</span>
+          <span>
+            Acepto que mi reseña se guarde en este navegador y la imagen, si la hay, en
+            Cloudinary
+          </span>
         </label>
         {errors.accept ? (
           <p className="review-error" role="alert">
@@ -183,7 +196,7 @@ function ReviewForm({ onSave }: ReviewFormProps) {
         ) : null}
       </div>
 
-      <button type="submit" className="btn-primary review-submit">
+      <button type="submit" className="btn-primary review-submit" disabled={uploadingImage}>
         Publicar reseña
       </button>
 

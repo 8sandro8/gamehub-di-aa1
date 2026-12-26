@@ -23,7 +23,8 @@ export function getReviews(gameId: number): Review[] {
         typeof review.email === 'string' &&
         typeof review.rating === 'number' &&
         typeof review.comment === 'string' &&
-        typeof review.date === 'string'
+        typeof review.date === 'string' &&
+        (review.imageUrl === undefined || typeof review.imageUrl === 'string')
       )
     })
     if (!allValid) {
