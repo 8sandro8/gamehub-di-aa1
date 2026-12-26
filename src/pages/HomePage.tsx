@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import ErrorMessage from '../components/ErrorMessage'
 import GameCard from '../components/GameCard'
 import Loading from '../components/Loading'
@@ -7,9 +6,7 @@ import SearchBar from '../components/SearchBar'
 import SelectFilter from '../components/SelectFilter'
 import type { SelectOption } from '../components/SelectFilter'
 import type { Game, Genre, Platform } from '../types/rawg'
-import { getGames, getGenres, getPlatforms } from '../utils/api'
-
-type SortOrder = 'name-asc' | 'name-desc' | 'rating-desc' | 'rating-asc'
+import type { SortOrder } from '../types/filters'
 
 const SORT_OPTIONS: SelectOption[] = [
   { value: 'name-asc', label: 'Nombre (A-Z)' },
@@ -18,56 +15,45 @@ const SORT_OPTIONS: SelectOption[] = [
   { value: 'rating-asc', label: 'Valoración (menor a mayor)' },
 ]
 
-function HomePage() {
-  const [games, setGames] = useState<Game[]>([])
-  const [genres, setGenres] = useState<Genre[]>([])
-  const [platforms, setPlatforms] = useState<Platform[]>([])
+interface HomePageProps {
+  games: Game[]
+  genres: Genre[]
+  platforms: Platform[]
+  loadingGames: boolean
+  loadingGenres: boolean
+  loadingPlatforms: boolean
+  errorGames: string | null
+  errorGenres: string | null
+  errorPlatforms: string | null
+  query: string
+  genreFilter: string
+  platformFilter: string
+  sortOrder: SortOrder
+  onQueryChange: (value: string) => void
+  onGenreChange: (value: string) => void
+  onPlatformChange: (value: string) => void
+  onSortChange: (value: SortOrder) => void
+}
 
-  const [loadingGames, setLoadingGames] = useState(true)
-  const [loadingGenres, setLoadingGenres] = useState(true)
-  const [loadingPlatforms, setLoadingPlatforms] = useState(true)
-
-  const [errorGames, setErrorGames] = useState<string | null>(null)
-  const [errorGenres, setErrorGenres] = useState<string | null>(null)
-  const [errorPlatforms, setErrorPlatforms] = useState<string | null>(null)
-
-  const [query, setQuery] = useState('')
-  const [genreFilter, setGenreFilter] = useState('all')
-  const [platformFilter, setPlatformFilter] = useState('all')
-  const [sortOrder, setSortOrder] = useState<SortOrder>('name-asc')
-
-  useEffect(() => {
-    getGames()
-      .then((data) => {
-        setGames(data.results)
-        setLoadingGames(false)
-      })
-      .catch((error: Error) => {
-        setErrorGames(error.message)
-        setLoadingGames(false)
-      })
-
-    getGenres()
-      .then((data) => {
-        setGenres(data.results)
-        setLoadingGenres(false)
-      })
-      .catch((error: Error) => {
-        setErrorGenres(error.message)
-        setLoadingGenres(false)
-      })
-
-    getPlatforms()
-      .then((data) => {
-        setPlatforms(data.results)
-        setLoadingPlatforms(false)
-      })
-      .catch((error: Error) => {
-        setErrorPlatforms(error.message)
-        setLoadingPlatforms(false)
-      })
-  }, [])
-
+function HomePage({
+  games,
+  genres,
+  platforms,
+  loadingGames,
+  loadingGenres,
+  loadingPlatforms,
+  errorGames,
+  errorGenres,
+  errorPlatforms,
+  query,
+  genreFilter,
+  platformFilter,
+  sortOrder,
+  onQueryChange,
+  onGenreChange,
+  onPlatformChange,
+  onSortChange,
+}: HomePageProps) {
   const normalizedQuery = query.trim().toLowerCase()
 
   const genreOptions: SelectOption[] = [
@@ -118,9 +104,9 @@ function HomePage() {
   const hasFilters = query !== '' || genreFilter !== 'all' || platformFilter !== 'all'
 
   function clearFilters() {
-    setQuery('')
-    setGenreFilter('all')
-    setPlatformFilter('all')
+    onQueryChange('')
+    onGenreChange('all')
+    onPlatformChange('all')
   }
 
   return (
@@ -129,7 +115,7 @@ function HomePage() {
       <p>Busca por nombre, filtra por género o plataforma y ordena los resultados.</p>
 
       <section aria-label="Búsqueda y filtros" className="filters">
-        <SearchBar value={query} onChange={setQuery} />
+        <SearchBar value={query} onChange={onQueryChange} />
 
         <div className={errorGenres ? 'filter-slot filter-slot-wide' : 'filter-slot'}>
           {loadingGenres ? (
@@ -142,7 +128,7 @@ function HomePage() {
               label="Género"
               value={genreFilter}
               options={genreOptions}
-              onChange={setGenreFilter}
+              onChange={onGenreChange}
             />
           )}
         </div>
@@ -158,7 +144,7 @@ function HomePage() {
               label="Plataforma"
               value={platformFilter}
               options={platformOptions}
-              onChange={setPlatformFilter}
+              onChange={onPlatformChange}
             />
           )}
         </div>
@@ -168,7 +154,7 @@ function HomePage() {
           label="Ordenar por"
           value={sortOrder}
           options={SORT_OPTIONS}
-          onChange={(value) => setSortOrder(value as SortOrder)}
+          onChange={(value) => onSortChange(value as SortOrder)}
         />
 
         {hasFilters && (
