@@ -2,6 +2,20 @@
 
 Catálogo web de videojuegos hecho con React, TypeScript y la API de RAWG.
 
+## Funcionalidades
+
+- Catálogo de videojuegos con la API de RAWG.
+- Búsqueda por nombre.
+- Filtros por género y plataforma, y ordenación.
+- Detalle de cada videojuego con reseñas.
+- Tema claro y oscuro.
+- Reseñas guardadas en el navegador (`localStorage`).
+- Imagen opcional en las reseñas subida a Cloudinary.
+
+## Gitflow
+
+El proyecto usa Gitflow: `main` para producción, `develop` para integración, ramas `feature/*` para cada cambio y `release/*` para preparar una versión.
+
 ## Requisitos
 
 - Node.js 20.19.0 o superior (desarrollado con 22.23.4; Vite 8.4.5 pide `^20.19.0 || >=22.12.0` y react-router-dom 7.18.8 pide `>=20.0.0`)
