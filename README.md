@@ -23,6 +23,8 @@ El proyecto usa Gitflow: `main` para producción, `develop` para integración, r
 
 ## Instalación y configuración
 
+Si tienes el ZIP de la entrega, el archivo `.env` ya viene puesto: haz solo el paso 1 y pasa a **Ejecución**. No copies `.env.example` encima, porque se borrarían las claves. Los pasos 2 y 3 son para quien clona el repositorio.
+
 1. Instala las dependencias:
 
    ```bash
