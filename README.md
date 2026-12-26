@@ -1,6 +1,6 @@
 # GameHub
 
-Catálogo web de videojuegos hecho con React, TypeScript y la API de RAWG. (en construcción)
+Catálogo web de videojuegos hecho con React, TypeScript y la API de RAWG.
 
 ## Requisitos
 
@@ -75,11 +75,11 @@ console.log(await api.getGameDetail(games.results[0].id))
 ```
 
 Si falta `VITE_RAWG_KEY`, las funciones devuelven el error:
-`Falta la variable VITE_RAWG_KEY en el archivo .env`.
+`Falta la clave de RAWG (VITE_RAWG_KEY). Revisa el README para crear el archivo .env.`.
 
 Si la clave no es válida o falla la conexión, las funciones rechazan con:
 `No se pudo conectar con RAWG. Revisa la conexión o la clave.`.
 
 ## Atribución a RAWG
 
-Los datos y las imágenes de videojuegos pertenecen a RAWG (<https://rawg.io/>). La aplicación mostrará el enlace de atribución en el pie de página.
+Los datos y las imágenes de videojuegos pertenecen a RAWG (<https://rawg.io/>). La aplicación muestra el enlace de atribución en el pie de página.
