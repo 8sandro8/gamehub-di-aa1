@@ -631,6 +631,100 @@ p.results-info {
   cursor: pointer;
 }
 
+.review-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.image-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.image-upload label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.image-help,
+.image-warning,
+.image-error,
+.image-uploading {
+  margin: 0;
+  font-size: 14px;
+}
+
+.image-help {
+  color: var(--muted);
+}
+
+.image-warning {
+  padding: 10px 12px;
+  color: var(--muted);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.image-uploading {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.image-error {
+  color: var(--error);
+}
+
+.image-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.image-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.image-preview-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.image-preview {
+  display: block;
+  max-width: 100%;
+  max-height: 180px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.image-url {
+  display: block;
+  max-width: 100%;
+  font-size: 14px;
+  color: var(--primary);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.image-remove {
+  align-self: flex-start;
+  cursor: pointer;
+}
+
 .review-message {
   margin: 0;
   font-weight: 600;
@@ -682,6 +776,33 @@ p.results-info {
   overflow-wrap: anywhere;
 }
 
+.review-image-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  max-width: 100%;
+}
+
+.review-image {
+  display: block;
+  max-width: 100%;
+  max-height: 220px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.review-image-link {
+  display: block;
+  max-width: 100%;
+  font-size: 14px;
+  color: var(--primary);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 .review-empty {
   margin: 0;
   color: var(--muted);
@@ -708,6 +829,11 @@ p.results-info {
   }
 
   .review-submit {
+    align-self: stretch;
+    width: 100%;
+  }
+
+  .image-remove {
     align-self: stretch;
     width: 100%;
   }

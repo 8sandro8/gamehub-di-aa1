@@ -11,7 +11,7 @@ interface ReviewSectionProps {
 function ReviewSection({ gameId }: ReviewSectionProps) {
   const [reviews, setReviews] = useState<Review[]>(() => getReviews(gameId))
 
-  const handleSave = (data: ReviewFormData): boolean => {
+  const handleSave = (data: ReviewFormData, imageUrl: string): boolean => {
     const today = new Date()
     const newReview: Review = {
       id: today.getTime(),
@@ -24,6 +24,9 @@ function ReviewSection({ gameId }: ReviewSectionProps) {
         month: 'long',
         year: 'numeric',
       }),
+    }
+    if (imageUrl) {
+      newReview.imageUrl = imageUrl
     }
 
     const updatedReviews = [newReview, ...reviews]

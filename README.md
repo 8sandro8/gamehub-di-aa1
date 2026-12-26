@@ -82,7 +82,25 @@ Si la clave no es válida o falla la conexión, las funciones rechazan con:
 
 ## Reseñas
 
-En la página de detalle de cada juego se puede publicar una reseña (nombre, email, nota y comentario) que se guarda en el `localStorage` del navegador bajo la clave `gamehub-reviews-<id>`.
+En la página de detalle de cada juego se puede publicar una reseña (nombre, email, nota y comentario) que se guarda en el `localStorage` del navegador bajo la clave `gamehub-reviews-<id>`. La reseña puede incluir una imagen opcional (JPG, PNG o WEBP, máximo 5 MB) que se sube a Cloudinary y se guarda como URL.
+
+### Imagen en las reseñas (Cloudinary)
+
+Para activar la subida de imágenes, añade a `.env`:
+
+```bash
+VITE_CLOUDINARY_CLOUD_NAME=tu_cloud_name
+VITE_CLOUDINARY_UPLOAD_PRESET=tu_upload_preset
+```
+
+Cómo crear el preset unsigned:
+
+1. Entra en <https://console.cloudinary.com/> y selecciona tu cloud.
+2. Ve a **Settings > Upload > Upload presets** y pulsa **Add upload preset**.
+3. En **Signing mode** elige **Unsigned** y guarda el preset.
+4. Copia el nombre del preset en `VITE_CLOUDINARY_UPLOAD_PRESET` y el cloud name en `VITE_CLOUDINARY_CLOUD_NAME`.
+
+Si faltan esas variables, el formulario de reseñas sigue funcionando sin imagen y avisa de que la subida no está configurada.
 
 ## Atribución a RAWG
 
