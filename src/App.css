@@ -247,6 +247,13 @@
   cursor: pointer;
 }
 
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
 p.results-info {
   margin: 0 0 16px;
   font-size: 15px;
