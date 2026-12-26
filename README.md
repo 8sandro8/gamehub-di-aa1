@@ -80,6 +80,10 @@ Si falta `VITE_RAWG_KEY`, las funciones devuelven el error:
 Si la clave no es válida o falla la conexión, las funciones rechazan con:
 `No se pudo conectar con RAWG. Revisa la conexión o la clave.`.
 
+## Reseñas
+
+En la página de detalle de cada juego se puede publicar una reseña (nombre, email, nota y comentario) que se guarda en el `localStorage` del navegador bajo la clave `gamehub-reviews-<id>`.
+
 ## Atribución a RAWG
 
 Los datos y las imágenes de videojuegos pertenecen a RAWG (<https://rawg.io/>). La aplicación muestra el enlace de atribución en el pie de página.
